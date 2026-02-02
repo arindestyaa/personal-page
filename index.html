@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio - Arin Destyana Putri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .bg-gradient-soft {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffffff 100%);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 192, 203, 0.3);
+            border-radius: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(244, 114, 182, 0.1);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: #f472b6;
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #f472b6;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* HD Profile Enhancement */
+        .hd-profile-container {
+            position: relative;
+            width: 256px;
+            height: 256px;
+        }
+        @media (min-width: 768px) {
+            .hd-profile-container {
+                width: 320px;
+                height: 320px;
+            }
+        }
+
+        .hd-profile {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 9999px;
+            border: 8px solid white;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            image-rendering: -webkit-optimize-contrast;
+            filter: saturate(1.05);
+        }
+    </style>
+</head>
+<body class="bg-gradient-soft text-gray-800 overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-pink-50">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold bg-gradient-to-r from-pink-500 to-rose-400 bg-clip-text text-transparent">
+                Arin's Page
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link font-medium hover:text-pink-500 transition">Beranda</a>
+                <a href="#about" class="nav-link font-medium hover:text-pink-500 transition">Tentang</a>
+                <a href="#education" class="nav-link font-medium hover:text-pink-500 transition">Pendidikan</a>
+                <a href="#family" class="nav-link font-medium hover:text-pink-500 transition">Keluarga</a>
+                <a href="#hobbies" class="nav-link font-medium hover:text-pink-500 transition">Hobi</a>
+            </div>
+            <button class="md:hidden text-pink-500 text-2xl focus:outline-none" id="menu-btn" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-white border-b border-pink-50 p-6 space-y-4 shadow-xl" id="mobile-menu">
+            <a href="#home" class="block font-medium text-gray-700 hover:text-pink-500">Beranda</a>
+            <a href="#about" class="block font-medium text-gray-700 hover:text-pink-500">Tentang</a>
+            <a href="#education" class="block font-medium text-gray-700 hover:text-pink-500">Pendidikan</a>
+            <a href="#family" class="block font-medium text-gray-700 hover:text-pink-500">Keluarga</a>
+            <a href="#hobbies" class="block font-medium text-gray-700 hover:text-pink-500">Hobi</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-24 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-16">
+            <div class="flex-1 text-center md:text-left order-2 md:order-1">
+                <h2 class="text-pink-400 font-bold tracking-widest mb-3 uppercase text-sm">Halo, Saya</h2>
+                <h1 class="text-5xl md:text-7xl font-bold text-gray-900 mb-6 leading-tight">
+                    Arin Destyana <span class="text-pink-500">Putri</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-10 leading-relaxed max-w-xl">
+                    Seorang pelajar yang berdedikasi dengan minat besar dalam dunia olahraga dan pengembangan diri. Senang mengeksplorasi hal-hal baru dan mengabadikan momen melalui fotografi.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="#about" class="bg-pink-500 text-white px-10 py-4 rounded-full hover:bg-pink-600 transition-all transform hover:scale-105 shadow-lg shadow-pink-200 font-semibold">
+                        Tentang Saya
+                    </a>
+                    <a href="mailto:arin@example.com" class="border-2 border-pink-500 text-pink-500 px-10 py-4 rounded-full hover:bg-pink-50 transition-all font-semibold">
+                        Hubungi Saya
+                    </a>
+                </div>
+            </div>
+            <div class="flex-1 flex justify-center order-1 md:order-2">
+                <div class="hd-profile-container">
+                    <div class="absolute inset-0 rounded-full bg-pink-100 animate-pulse -m-4 scale-105"></div>
+                    <!-- Foto profil diperbarui dengan tautan baru -->
+                    <img src="https://i.ibb.co.com/FLbnQxqc/image.png" 
+                         alt="Foto Profil Arin Destyana Putri" 
+                         class="hd-profile floating relative z-10"
+                         onerror="this.src='https://ui-avatars.com/api/?name=Arin+Destyana&background=f472b6&color=fff&size=512'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 bg-white/40">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-16 section-title">Biodata & Profil</h2>
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="glass-card p-10">
+                    <h3 class="text-xl font-bold mb-8 text-pink-500 flex items-center">
+                        <i class="fas fa-id-card mr-3"></i> Informasi Pribadi
+                    </h3>
+                    <div class="space-y-5">
+                        <div class="flex justify-between items-center border-b border-pink-50 pb-3">
+                            <span class="text-gray-500">Tempat Lahir</span>
+                            <span class="font-semibold text-gray-800">Magetan</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-pink-50 pb-3">
+                            <span class="text-gray-500">Tanggal Lahir</span>
+                            <span class="font-semibold text-gray-800">12 Desember 2007</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-pink-50 pb-3">
+                            <span class="text-gray-500">Domisili</span>
+                            <span class="font-semibold text-gray-800">Magetan, Jawa Timur</span>
+                        </div>
+                        <div class="pt-2">
+                            <span class="text-gray-500 block mb-2">Alamat Lengkap</span>
+                            <p class="text-gray-800 font-medium leading-relaxed">
+                                Ds. Mrahu RT 10 / RW 02, Kec. Kartoharjo, Kab. Magetan
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-10 flex flex-col">
+                    <h3 class="text-xl font-bold mb-8 text-pink-500 flex items-center">
+                        <i class="fas fa-star mr-3"></i> Fokus Keahlian
+                    </h3>
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-lg font-bold text-gray-800 flex items-center">
+                                <i class="fas fa-swimmer mr-3 text-pink-500"></i> Olahraga Renang
+                            </span>
+                            <span class="bg-pink-100 text-pink-600 px-3 py-1 rounded-full text-xs font-black">PRO</span>
+                        </div>
+                        <div class="w-full bg-pink-100 rounded-full h-4">
+                            <div class="bg-gradient-to-r from-pink-400 to-pink-600 h-4 rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed italic">
+                        "Bagi saya, berenang bukan hanya olahraga, melainkan cara terbaik untuk melatih disiplin, fokus, dan menjaga ketenangan pikiran di bawah tekanan."
+                    </p>
+                    <div class="mt-auto pt-6 flex gap-3">
+                        <span class="bg-white px-4 py-2 rounded-lg text-sm font-medium border border-pink-100 text-pink-500">Disiplin</span>
+                        <span class="bg-white px-4 py-2 rounded-lg text-sm font-medium border border-pink-100 text-pink-500">Tangguh</span>
+                        <span class="bg-white px-4 py-2 rounded-lg text-sm font-medium border border-pink-100 text-pink-500">Fokus</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-24 px-6 bg-gradient-to-b from-transparent to-pink-50/30">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-16 section-title">Perjalanan Pendidikan</h2>
+            <div class="relative space-y-12 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-pink-300 before:to-transparent">
+                
+                <!-- SMAN 1 Magetan -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-pink-500 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 shadow-sm">
+                        <time class="font-bold text-pink-500 block mb-1">2025 - Sekarang</time>
+                        <h4 class="text-xl font-bold text-gray-900">SMA Negeri 1 Magetan</h4>
+                        <p class="text-gray-600 text-sm mt-1">Mengembangkan potensi akademik dan aktif di organisasi sekolah.</p>
+                    </div>
+                </div>
+
+                <!-- SMA DU 2 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-pink-400 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 shadow-sm">
+                        <time class="font-bold text-pink-500 block mb-1">2023 - 2024</time>
+                        <h4 class="text-xl font-bold text-gray-900">SMA DU 2 UNGGULAN BPPT</h4>
+                        <p class="text-gray-600 text-sm mt-1">Program unggulan dengan fokus pada sains dan teknologi.</p>
+                    </div>
+                </div>
+
+                <!-- SMP -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-pink-300 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 shadow-sm">
+                        <time class="font-bold text-pink-500 block mb-1">2020 - 2023</time>
+                        <h4 class="text-xl font-bold text-gray-900 text-sm md:text-base">SMPS DAARUL QURAN CIKARANG</h4>
+                        <p class="text-gray-600 text-sm mt-1">Menempuh pendidikan menengah pertama dengan basis keagamaan.</p>
+                    </div>
+                </div>
+
+                <!-- SD -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-pink-200 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 shadow-sm">
+                        <time class="font-bold text-pink-500 block mb-1">2014 - 2020</time>
+                        <h4 class="text-xl font-bold text-gray-900">SDIT AL-IKHLAS Mantren</h4>
+                        <p class="text-gray-600 text-sm mt-1">Membangun fondasi pendidikan dasar yang kuat dan berkarakter.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Family Section -->
+    <section id="family" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-16 section-title">Keluarga</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 text-center bg-white/60">
+                    <div class="w-20 h-20 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-6 text-pink-500 text-3xl">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900">Ayah</h4>
+                    <p class="text-pink-500 font-medium mb-3">Wiraswasta</p>
+                    <p class="text-gray-500 text-sm leading-relaxed">Sosok pekerja keras yang mengajarkan nilai kemandirian.</p>
+                </div>
+                <div class="glass-card p-8 text-center bg-white/60">
+                    <div class="w-20 h-20 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-6 text-pink-500 text-3xl">
+                        <i class="fas fa-user-nurse"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900">Ibu</h4>
+                    <p class="text-pink-500 font-medium mb-3">Guru</p>
+                    <p class="text-gray-500 text-sm leading-relaxed">Pendidik yang menjadi inspirasi dalam menuntut ilmu.</p>
+                </div>
+                <div class="glass-card p-8 text-center bg-white/60">
+                    <div class="w-20 h-20 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-6 text-pink-500 text-3xl">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900">Anak Pertama</h4>
+                    <p class="text-pink-500 font-medium mb-3">Sulung</p>
+                    <p class="text-gray-500 text-sm leading-relaxed">Anak pertama dari 3 bersaudara, berupaya menjadi contoh yang baik.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hobbies Section -->
+    <section id="hobbies" class="py-24 px-6 bg-white/40">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-16 section-title">Hobi & Kegemaran</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card p-10 border-t-8 border-pink-400">
+                    <div class="text-pink-500 text-6xl mb-6"><i class="fas fa-swimmer"></i></div>
+                    <h4 class="text-2xl font-bold mb-4">Berenang</h4>
+                    <p class="text-gray-600 leading-relaxed">Aktivitas favorit untuk menjaga stamina fisik dan kesehatan mental.</p>
+                </div>
+                <div class="glass-card p-10 border-t-8 border-rose-400">
+                    <div class="text-pink-500 text-6xl mb-6"><i class="fas fa-running"></i></div>
+                    <h4 class="text-2xl font-bold mb-4">Lari Sore</h4>
+                    <p class="text-gray-600 leading-relaxed">Menikmati udara segar sambil melatih ketahanan jantung setiap hari.</p>
+                </div>
+                <div class="glass-card p-10 border-t-8 border-pink-500">
+                    <div class="text-pink-500 text-6xl mb-6"><i class="fas fa-camera"></i></div>
+                    <h4 class="text-2xl font-bold mb-4">Fotografi</h4>
+                    <p class="text-gray-600 leading-relaxed">Hobi menangkap keindahan alam dan momen berharga lewat lensa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16 px-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-4 bg-gradient-to-r from-pink-400 to-rose-300 bg-clip-text text-transparent">Mari Terhubung!</h2>
+            <p class="text-gray-400 mb-10 max-w-md mx-auto">Terima kasih telah meluangkan waktu untuk mengenal saya melalui halaman ini.</p>
+            <div class="flex justify-center space-x-8 mb-12">
+                <a href="#" class="text-3xl hover:text-pink-400 transition transform hover:scale-110" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-3xl hover:text-pink-400 transition transform hover:scale-110" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:arin@example.com" class="text-3xl hover:text-pink-400 transition transform hover:scale-110" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+            <div class="pt-8 border-t border-gray-800">
+                <p class="text-gray-500 text-sm">
+                    &copy; 2026 Arin Destyana Putri. 
+                    <span class="block mt-1">Didesain dengan <i class="fas fa-heart text-pink-500 mx-1"></i> di Magetan.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close menu on click link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Reveal Animation (Simple)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
